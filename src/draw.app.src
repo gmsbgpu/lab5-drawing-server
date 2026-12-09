@@ -1,0 +1,8 @@
+{application, draw, [
+    {description, "Shared pixel canvas"},
+    {vsn, "1.0.0"},
+    {registered, [draw_sup, draw_registry, draw_store, draw_tile_sup, draw_conn_sup]},
+    {mod, {draw_app, []}},
+    {applications, [kernel, stdlib, cowboy]},
+    {modules, []}
+]}.
