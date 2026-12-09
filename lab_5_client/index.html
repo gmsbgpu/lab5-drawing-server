@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Совместное рисование — ЛР5</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Совместное рисование</h1>
+        <p class="subtitle">Erlang/OTP · gen_server · WebSocket</p>
+      </div>
+      <div class="status" aria-live="polite">
+        <span id="statusDot" class="dot"></span>
+        <span id="statusText">Подключение…</span>
+        <span class="separator">·</span>
+        <span id="onlineText">online: —</span>
+      </div>
+    </header>
+
+    <section class="controls">
+      <label class="field">
+        <span>Имя</span>
+        <input id="nameInput" maxlength="32" autocomplete="nickname" placeholder="guest">
+      </label>
+      <button id="reconnectButton" type="button">Переподключиться</button>
+      <button id="resyncButton" type="button">Resync</button>
+
+      <label class="toggle" title="Подписываться на видимые тайлы">
+        <input id="viewportToggle" type="checkbox" checked> viewport
+      </label>
+
+      <label class="toggle" title="Отправлять пиксели пакетами; сервер должен поддерживать расширение">
+        <input id="batchToggle" type="checkbox"> batch
+      </label>
+
+      <div class="zoomControls" role="group" aria-label="Масштаб">
+        <button id="zoomOutButton" type="button" aria-label="Уменьшить">−</button>
+        <span id="zoomLabel" class="zoomLabel">1×</span>
+        <button id="zoomInButton" type="button" aria-label="Увеличить">+</button>
+        <button id="resetViewButton" type="button">1:1</button>
+      </div>
+
+      <span id="coords" class="coords">x: —, y: —</span>
+      <span id="viewInfo" class="coords">view: 0,0 128×128</span>
+    </section>
+
+    <section class="workspace">
+      <div class="canvasWrap">
+        <canvas id="canvas" width="128" height="128" aria-label="Общий холст"></canvas>
+      </div>
+      <aside class="palettePanel">
+        <h2>Палитра</h2>
+        <div id="palette" class="palette" role="group" aria-label="Палитра цветов"></div>
+        <p id="selectedColor" class="selectedColor">Цвет: —</p>
+        <p class="hint">
+          Клик или перетаскивание — рисование. Колесо — зум.
+          Средняя кнопка или пробел + ЛКМ — панорама.
+          Лимит сервера: 20 пикселей/с.
+        </p>
+      </aside>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script>
+    window.addEventListener("error", (event) => {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = `JS error: ${event.message}`;
+      toast.classList.add("show");
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
